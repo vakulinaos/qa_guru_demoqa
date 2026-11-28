@@ -11,12 +11,13 @@ dependencies {
             "com.codeborne:selenide:7.18.2",
             "org.junit.jupiter:junit-jupiter:5.10.2")
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
-}
-
-test {
-    useJUnitPlatform()
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
 }
 
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
 }
