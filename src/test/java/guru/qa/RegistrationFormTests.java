@@ -9,6 +9,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
+import static guru.qa.data.RegistrationForm.*;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Тесты для проверки формы регистрации")
@@ -25,11 +26,11 @@ public class RegistrationFormTests extends TestBase {
     @Test
     @DisplayName("Проверка на успешное заполнение всех полей формы регистрации")
     void successfulFillFormTest() {
-        $("#firstName").setValue("Ivan");
-        $("#lastName").setValue("Ivanov");
-        $("#userEmail").setValue("Ivanov@example.com");
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
+        $("#userEmail").setValue(userEmail);
         $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("9298564111");
+        $("#userNumber").setValue(userNumber);
         $("#dateOfBirthInput").click();
         $(".react-datepicker__month-select").selectOption("February");
         $(".react-datepicker__year-select").selectOption("2005");
@@ -38,7 +39,7 @@ public class RegistrationFormTests extends TestBase {
         $("#hobbiesWrapper").$(byText("Sports")).click();
         $("#hobbiesWrapper").$(byText("Music")).click();
         $("#uploadPicture").uploadFromClasspath("img/test-image.jpg");
-        $("#currentAddress").setValue("Jaipur, Rajasthan, India");
+        $("#currentAddress").setValue(currentAddress);
         $("#state").click();
         $("#stateCity-wrapper").$(byText("Rajasthan")).click();
         $("#city").click();
@@ -48,14 +49,14 @@ public class RegistrationFormTests extends TestBase {
         $(".modal-dialog").should(appear);
         $("#example-modal-sizes-title-lg").shouldBe(text("Thanks for submitting the form"));
         $(".table-responsive").$(byText("Student Name")).parent().shouldHave(text("Ivan Ivanov"));
-        $(".table-responsive").$(byText("Student Email")).parent().shouldHave(text("Ivanov@example.com"));
+        $(".table-responsive").$(byText("Student Email")).parent().shouldHave(text(userEmail));
         $(".table-responsive").$(byText("Gender")).parent().shouldHave(text("Male"));
-        $(".table-responsive").$(byText("Mobile")).parent().shouldHave(text("9298564111"));
+        $(".table-responsive").$(byText("Mobile")).parent().shouldHave(text(userNumber));
         $(".table-responsive").$(byText("Date of Birth")).parent().shouldHave(text("2005-02-21"));
         $(".table-responsive").$(byText("Subjects")).parent().shouldHave(text("Arts"));
         $(".table-responsive").$(byText("Hobbies")).parent().shouldHave(text("Sports, Music"));
         $(".table-responsive").$(byText("Picture")).parent().shouldHave(text("test-image.jpg"));
-        $(".table-responsive").$(byText("Address")).parent().shouldHave(text("Jaipur, Rajasthan, India"));
+        $(".table-responsive").$(byText("Address")).parent().shouldHave(text(currentAddress));
         $(".table-responsive").$(byText("State and City")).parent().shouldHave(text("Rajasthan Jaipur"));
     }
 
@@ -66,17 +67,17 @@ public class RegistrationFormTests extends TestBase {
     })
     @DisplayName("Проверка на успешное заполнение только обязательных полей формы регистрации")
     void successfulFillRequiredFieldsTest() {
-        $("#firstName").setValue("Ivan");
-        $("#lastName").setValue("Ivanov");
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
         $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("9298564111");
+        $("#userNumber").setValue(userNumber);
         $("#submit").click();
 
         $(".modal-dialog").should(appear);
         $("#example-modal-sizes-title-lg").shouldBe(text("Thanks for submitting the form"));
         $(".table-responsive").$(byText("Student Name")).parent().shouldHave(text("Ivan Ivanov"));
         $(".table-responsive").$(byText("Gender")).parent().shouldHave(text("Male"));
-        $(".table-responsive").$(byText("Mobile")).parent().shouldHave(text("9298564111"));
+        $(".table-responsive").$(byText("Mobile")).parent().shouldHave(text(userNumber));
         $(".table-responsive").$(byText("Student Email")).sibling(0).shouldHave(exactText("-"));
         $(".table-responsive").$(byText("Subjects")).sibling(0).shouldHave(exactText("-"));
         $(".table-responsive").$(byText("Hobbies")).sibling(0).shouldHave(exactText("-"));
@@ -99,8 +100,8 @@ public class RegistrationFormTests extends TestBase {
     @Test
     @DisplayName("Проверка на валидацию поля номера телефона формы регистрации")
     void invalidMobileNumberTest() {
-        $("#firstName").setValue("Ivan");
-        $("#lastName").setValue("Ivanov");
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
         $("#genterWrapper").$(byText("Male")).click();
         $("#userNumber").setValue("12345");
         $("#submit").click();
@@ -116,11 +117,11 @@ public class RegistrationFormTests extends TestBase {
     }, delimiter = '|')
     @ParameterizedTest(name = "Проверка на валидацию поля Email: при вводе {0} текст ошибки {1}")
     void invalidEmailFormatTest(String userEmail, String errorMessage) {
-        $("#firstName").setValue("Ivan");
-        $("#lastName").setValue("Ivanov");
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
         $("#userEmail").setValue(userEmail);
         $("#genterWrapper").$(byText("Male")).click();
-        $("#userNumber").setValue("9298564111");
+        $("#userNumber").setValue(userNumber);
         $("#submit").click();
 
         $(".modal-content").shouldNotBe(appear);
@@ -131,9 +132,9 @@ public class RegistrationFormTests extends TestBase {
     @EnumSource(Gender.class)
     @ParameterizedTest(name = "Проверка выбора пола: {0}")
     void genderSelectionTest(Gender gender) {
-        $("#firstName").setValue("Ivan");
-        $("#lastName").setValue("Ivanov");
-        $("#userNumber").setValue("9298564111");
+        $("#firstName").setValue(firstName);
+        $("#lastName").setValue(lastName);
+        $("#userNumber").setValue(userNumber);
         $("#genterWrapper").$(byText(gender.getValue())).click();
         $("input[name='gender'][value='" + gender.getValue() + "']").shouldBe(selected);
         $("#submit").click();
