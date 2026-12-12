@@ -7,7 +7,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import static guru.qa.data.RegistrationForm.*;
-import static guru.qa.data.RegistrationForm.userEmail;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Тесты для проверки формы регистрации")
@@ -33,7 +32,7 @@ public class RegistrationFormTests extends TestBase {
 
         registrationPage.checkModalAppears()
                 .checkModalTitle("Thanks for submitting the form")
-                .checkResultValue("Student Name", "Ivan Ivanov")
+                .checkResultValue("Student Name", firstName + " " + lastName)
                 .checkResultValue("Student Email", userEmail)
                 .checkResultValue("Gender", "Male")
                 .checkResultValue("Mobile", userNumber)
@@ -61,7 +60,7 @@ public class RegistrationFormTests extends TestBase {
 
         registrationPage.checkModalAppears()
                 .checkModalTitle("Thanks for submitting the form")
-                .checkResultValue("Student Name", "Ivan Ivanov")
+                .checkResultValue("Student Name", firstName + " " + lastName)
                 .checkResultValue("Gender", "Male")
                 .checkResultValue("Mobile", userNumber)
                 .checkResultEmpty("Student Email", "-")
@@ -91,7 +90,7 @@ public class RegistrationFormTests extends TestBase {
                 .setFirstName(firstName)
                 .setLastName(lastName)
                 .setGender("Male")
-                .setUserNumber("12345")
+                .setUserNumber(invalidUserNumber)
                 .submitForm();
 
         registrationPage.checkModalNotAppears();
