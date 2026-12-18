@@ -5,6 +5,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import guru.qa.pages.RegistrationPage;
 import guru.qa.pages.TextBoxPage;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 import java.nio.file.Paths;
 
@@ -20,6 +21,9 @@ public class TestBase {
         Configuration.baseUrl = Paths.get("src/test/resources/pages").toUri().toString();
         Configuration.browserSize = "1920x1080";
         Configuration.headless = true;
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--lang=ru-RU");
+        Configuration.browserCapabilities = options;
     }
 
     @AfterEach
