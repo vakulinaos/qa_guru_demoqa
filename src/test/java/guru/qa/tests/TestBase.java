@@ -19,6 +19,7 @@ public class TestBase {
         Configuration.pageLoadTimeout = 60_000;
         Configuration.baseUrl = Paths.get("src/test/resources/pages").toUri().toString();
         Configuration.browserSize = "1920x1080";
+        Configuration.headless = true;
     }
 
     @AfterEach
