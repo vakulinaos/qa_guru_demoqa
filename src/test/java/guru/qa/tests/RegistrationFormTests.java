@@ -19,29 +19,28 @@ public class RegistrationFormTests extends TestBase {
                 .setFirstName(firstName)
                 .setLastName(lastName)
                 .setUserEmail(userEmail)
-                .setGender("Male")
+                .setGender(gender)
                 .setUserNumber(userNumber)
-                .setDateOfBirth("21", "February", "2005")
-                .setSubjects("Arts")
-                .setHobbies("Sports")
-                .setHobbies("Music")
-                .uploadPicture("img/test-image.jpg")
+                .setDateOfBirth(day, month, year)
+                .setSubjects(subject)
+                .setHobbies(hobby)
+                .uploadPicture(pathImg)
                 .setCurrentAddress(currentAddress)
-                .setStateAndCity("Rajasthan", "Jaipur")
+                .setStateAndCity(state, city)
                 .submitForm();
 
         registrationPage.checkModalAppears()
-                .checkModalTitle("Thanks for submitting the form")
+                .checkModalTitle(successfulModalTitle)
                 .checkResultValue("Student Name", firstName + " " + lastName)
                 .checkResultValue("Student Email", userEmail)
-                .checkResultValue("Gender", "Male")
+                .checkResultValue("Gender", gender)
                 .checkResultValue("Mobile", userNumber)
-                .checkResultValue("Date of Birth", "2005-02-21")
-                .checkResultValue("Subjects", "Arts")
-                .checkResultValue("Hobbies", "Sports, Music")
-                .checkResultValue("Picture", "test-image.jpg")
+                .checkResultValue("Date of Birth", dateOfBirth)
+                .checkResultValue("Subjects", subject)
+                .checkResultValue("Hobbies", hobby)
+                .checkResultValue("Picture", img)
                 .checkResultValue("Address", currentAddress)
-                .checkResultValue("State and City", "Rajasthan Jaipur");
+                .checkResultValue("State and City", state + " " + city);
     }
 
     @Test
@@ -54,14 +53,14 @@ public class RegistrationFormTests extends TestBase {
         registrationPage.openPage()
                 .setFirstName(firstName)
                 .setLastName(lastName)
-                .setGender("Male")
+                .setGender(gender)
                 .setUserNumber(userNumber)
                 .submitForm();
 
         registrationPage.checkModalAppears()
-                .checkModalTitle("Thanks for submitting the form")
+                .checkModalTitle(successfulModalTitle)
                 .checkResultValue("Student Name", firstName + " " + lastName)
-                .checkResultValue("Gender", "Male")
+                .checkResultValue("Gender", gender)
                 .checkResultValue("Mobile", userNumber)
                 .checkResultEmpty("Student Email", "-")
                 .checkResultEmpty("Date of Birth", "-")
@@ -89,7 +88,7 @@ public class RegistrationFormTests extends TestBase {
         registrationPage.openPage()
                 .setFirstName(firstName)
                 .setLastName(lastName)
-                .setGender("Male")
+                .setGender(gender)
                 .setUserNumber(invalidUserNumber)
                 .submitForm();
 
@@ -108,7 +107,7 @@ public class RegistrationFormTests extends TestBase {
                 .setFirstName(firstName)
                 .setLastName(lastName)
                 .setUserEmail(userEmail)
-                .setGender("Male")
+                .setGender(gender)
                 .setUserNumber(userNumber)
                 .submitForm();
 
