@@ -3,10 +3,6 @@ plugins {
     id 'io.qameta.allure' version '4.3.0'
 }
 
-repositories {
-    mavenCentral()
-}
-
 allure {
     report {
         version.set("2.32.0")
@@ -21,11 +17,17 @@ allure {
     }
 }
 
+repositories {
+    mavenCentral()
+}
+
 dependencies {
     testImplementation(
             "com.codeborne:selenide:7.18.2",
             "com.github.javafaker:javafaker:1.0.2",
-            "org.junit.jupiter:junit-jupiter:5.10.2")
+            "org.junit.jupiter:junit-jupiter:5.10.2",
+            'io.qameta.allure:allure-selenide:2.32.0'
+    )
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     implementation 'org.slf4j:slf4j-simple:2.0.9'
 }

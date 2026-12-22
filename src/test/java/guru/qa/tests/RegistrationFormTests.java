@@ -1,12 +1,14 @@
 package guru.qa.tests;
 
 import guru.qa.data.Gender;
+import io.qameta.allure.Description;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import static guru.qa.data.RegistrationForm.*;
+import static io.qameta.allure.Allure.step;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Тесты для проверки формы регистрации")
@@ -46,9 +48,10 @@ public class RegistrationFormTests extends TestBase {
     @Test
     @Tags({
             @Tag("SMOKE"),
-            @Tag("REGRESS"),
+            @Tag("AllureReports"),
     })
     @DisplayName("Проверка на успешное заполнение только обязательных полей формы регистрации")
+    @Description("Чистый Selenide (с Listener)")
     void successfulFillRequiredFieldsTest() {
         registrationPage.openPage()
                 .setFirstName(firstName)
@@ -69,6 +72,70 @@ public class RegistrationFormTests extends TestBase {
                 .checkResultEmpty("Picture", "-")
                 .checkResultEmpty("Address", "-")
                 .checkResultEmpty("State and City", "-");
+    }
+
+    @Test
+    @Tag("AllureReports")
+    @DisplayName("Проверка на успешное заполнение только обязательных полей формы регистрации")
+    @Description("Лямбда шаги через step")
+    void successfulFillRequiredFieldsLambdaStepTest() {
+        step("Открываем форму регистрации", () -> {
+            registrationPage.openPage();
+        });
+        step("Заполняем обязательные поля", () -> {
+            registrationPage.setFirstName(firstName)
+                    .setLastName(lastName)
+                    .setGender(gender)
+                    .setUserNumber(userNumber);
+        });
+        step("Отправляем форму регистрации", () -> {
+            registrationPage.submitForm();
+        });
+        step("Проверяем появление модального окна", () -> {
+            registrationPage.checkModalAppears();
+        });
+        step("Проверяем заголовок модального окна", () -> {
+            registrationPage.checkModalTitle(successfulModalTitle);
+        });
+        step("Проверяем успешное заполнение обязательных полей", () -> {
+            registrationPage.checkResultValue("Student Name", firstName + " " + lastName)
+                    .checkResultValue("Gender", gender)
+                    .checkResultValue("Mobile", userNumber);
+        });
+        step("Проверяем, что остальные поля не заполнены", () -> {
+            registrationPage.checkResultEmpty("Student Email", "-")
+                    .checkResultEmpty("Date of Birth", "-")
+                    .checkResultEmpty("Subjects", "-")
+                    .checkResultEmpty("Hobbies", "-")
+                    .checkResultEmpty("Picture", "-")
+                    .checkResultEmpty("Address", "-")
+                    .checkResultEmpty("State and City", "-");
+        });
+    }
+
+    @Test
+    @Tag("AllureReports")
+    @DisplayName("Проверка на успешное заполнение только обязательных полей формы регистрации")
+    @Description("Шаги с аннотацией @Step")
+    void successfulFillRequiredFieldsAnnotatedStepTest() {
+        steps.openPage();
+        steps.setFirstName(firstName);
+        steps.setLastName(lastName);
+        steps.setGender(gender);
+        steps.setUserNumber(userNumber);
+        steps.submitForm();
+        steps.checkModalAppears();
+        steps.checkModalTitle(successfulModalTitle);
+        steps.checkResultValue("Student Name", firstName + " " + lastName);
+        steps.checkResultValue("Gender", gender);
+        steps.checkResultValue("Mobile", userNumber);
+        steps.checkResultEmpty("Student Email", "-");
+        steps.checkResultEmpty("Date of Birth", "-");
+        steps.checkResultEmpty("Subjects", "-");
+        steps.checkResultEmpty("Hobbies", "-");
+        steps.checkResultEmpty("Picture", "-");
+        steps.checkResultEmpty("Address", "-");
+        steps.checkResultEmpty("State and City", "-");
     }
 
     @Test
