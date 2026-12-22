@@ -11,12 +11,14 @@ import static com.codeborne.selenide.Selenide.*;
 public class RegistrationPage {
     CalendarComponent calendar = new CalendarComponent();
 
+    private SelenideElement practiceForm = $(".practice-form-wrapper");
     private SelenideElement firstNameInput = $("#firstName");
     private SelenideElement lastNameInput = $("#lastName");
     private SelenideElement userEmailInput = $("#userEmail");
     private SelenideElement userNumberInput = $("#userNumber");
     private SelenideElement subjectsInput = $("#subjectsInput");
     private SelenideElement currentAddressInput = $("#currentAddress");
+    private SelenideElement dateOfBirthInput = $("#dateOfBirthInput");
     private SelenideElement genderContainer = $("#genterWrapper");
     private SelenideElement hobbiesContainer = $("#hobbiesWrapper");
     private SelenideElement fileSelect = $("#uploadPicture");
@@ -30,7 +32,7 @@ public class RegistrationPage {
 
     public RegistrationPage openPage() {
         open("/automation-practice-form.html");
-        $(".practice-form-wrapper").shouldHave(text("Student Registration Form"));
+        practiceForm.shouldHave(text("Student Registration Form"));
         executeJavaScript("$('#fixedban').remove()");
         executeJavaScript("$('footer').remove()");
         return this;
@@ -83,7 +85,7 @@ public class RegistrationPage {
     }
 
     public RegistrationPage setDateOfBirth(String day, String month, String year) {
-        $("#dateOfBirthInput").click();
+        dateOfBirthInput.click();
         calendar.setDate(day, month, year);
         return this;
     }

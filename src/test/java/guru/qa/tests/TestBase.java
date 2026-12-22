@@ -22,7 +22,7 @@ public class TestBase {
     @BeforeAll
     public static void beforeAll() {
         Configuration.pageLoadTimeout = 60_000;
-        Configuration.baseUrl = Paths.get("src/test/resources/pages").toUri().toString();
+        Configuration.baseUrl = Paths.get("src/test/resources/html").toUri().toString();
         Configuration.browserSize = "1920x1080";
         Configuration.headless = true;
         ChromeOptions options = new ChromeOptions();
